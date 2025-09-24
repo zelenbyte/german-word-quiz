@@ -1,0 +1,212 @@
+<div class="container settings-page d-flex justify-content-center">
+  <div class="settings-box p-4 bg-white shadow rounded position-relative" style="max-width:400px;width:100%;">
+
+    <!-- Profile Photo Upload -->
+    <div class="profile-wrapper">
+      <label class="upload-circle position-relative overflow-hidden" title="Click to change your photo">
+        <input type="file" hidden (change)="onFileSelected($event)" />
+        @if (previewUrl) {
+          <img [src]="previewUrl" class="upload-image" alt="Profile Preview" />
+        } @else {
+          <span class="upload-text">Add Profile Photo</span>
+        }
+      </label>
+    </div>
+
+    <!-- Remove Photo Link -->
+    @if (previewUrl) {
+      <p class="text-danger text-center small mt-5 mb-1"
+         style="cursor:pointer;"
+         (click)="removePhoto($event)">
+        Remove photo
+      </p>
+    }
+
+    <h3 class="text-center mb-4" [ngClass]="{ 'mt-5': !previewUrl }">Account Settings</h3>
+
+    <!-- Success Message After Saving Settings -->
+    @if (saveSuccess) {
+      <div class="alert alert-success alert-dismissible fade show text-center mb-3" role="alert">
+        {{ saveSuccess }}
+        <button type="button" class="btn-close" (click)="saveSuccess = ''"></button>
+      </div>
+    }
+
+    <!-- Account Settings Form -->
+    <form #settingsForm="ngForm" (ngSubmit)="onSave()" novalidate>
+
+      <!-- Username Field -->
+      <div class="mb-3">
+        <input
+          type="text"
+          name="username"
+          [(ngModel)]="username"
+          required minlength="3"
+          #uname="ngModel"
+          (input)="usernameBlurred = true"
+          class="form-control form-control-lg"
+          [ngClass]="{
+            'is-invalid': usernameTaken ||
+                          (uname.invalid && (uname.dirty || uname.touched || settingsForm.submitted)),
+            'is-valid': !usernameTaken &&
+                        uname.valid &&
+                        (uname.dirty || uname.touched || settingsForm.submitted)
+          }"
+          placeholder="Username"
+        />
+        @if (usernameTaken && (uname.dirty || uname.touched || settingsForm.submitted)) {
+          <div class="invalid-feedback">That username is already taken.</div>
+        } @else if (!usernameTaken && uname.invalid && (uname.dirty || uname.touched || settingsForm.submitted)) {
+          <div class="invalid-feedback">Username is required (min 3 chars).</div>
+        }
+      </div>
+
+      <!-- Email Field (Optional) -->
+      <div class="mb-3">
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          email
+          #mail="ngModel"
+          (input)="emailBlurred = true"
+          class="form-control form-control-lg"
+          [ngClass]="{
+            'is-invalid': emailTaken ||
+                          (mail.invalid && (mail.dirty || mail.touched || settingsForm.submitted) && mail.value),
+            'is-valid': !emailTaken &&
+                        mail.valid &&
+                        !!mail.value &&
+                        (mail.dirty || mail.touched || settingsForm.submitted)
+          }"
+          placeholder="Email (optional)"
+        />
+        @if (emailTaken && (mail.dirty || mail.touched || settingsForm.submitted)) {
+          <div class="invalid-feedback">That email is already registered.</div>
+        } @else if (!emailTaken && mail.invalid && (mail.dirty || mail.touched || settingsForm.submitted) && mail.value) {
+          <div class="invalid-feedback">Please enter a valid email address.</div>
+        }
+      </div>
+
+      <!-- Change Password Button -->
+      <div class="mb-3 text-center">
+        <button type="button" class="btn btn-outline-secondary w-100" (click)="onChangePassword()">
+          Change Password
+        </button>
+      </div>
+
+      <!-- Save Settings Button -->
+      <button
+        class="btn btn-primary w-100"
+        [disabled]="
+          !isSettingsDirty ||
+          settingsForm.invalid ||
+          usernameTaken ||
+          emailTaken
+        ">
+        Save Changes
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- Password Change Modal -->
+@if (showPasswordModal) {
+  <div class="modal fade show d-block"
+       tabindex="-1"
+       style="background:rgba(0,0,0,0.5);"
+       (click)="closeModal()">
+    <div class="modal-dialog" (click)="$event.stopPropagation()">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header">
+          <h5 class="modal-title">Change Password</h5>
+          <button type="button" class="btn-close" (click)="closeModal()"></button>
+        </div>
+
+        <div class="modal-body">
+
+          <!-- Success Message After Password Update -->
+          @if (passwordSuccess) {
+            <div class="alert alert-success text-center py-2 mb-3">{{ passwordSuccess }}</div>
+          }
+
+          <form #pwdForm="ngForm" (ngSubmit)="submitPasswordChange()" novalidate>
+
+            <!-- Current Password Field -->
+            <div class="mb-3">
+              <input
+                type="password"
+                name="currentPassword"
+                [(ngModel)]="currentPassword"
+                (input)="passwordError = ''"
+                required
+                #curr="ngModel"
+                class="form-control form-control-lg"
+                [ngClass]="{
+                  'is-invalid':
+                    passwordError || (curr.invalid && (curr.dirty || curr.touched || pwdForm.submitted)),
+                  'is-valid':
+                    !passwordError && curr.valid && (curr.dirty || curr.touched || pwdForm.submitted)
+                }"
+                placeholder="Current Password"
+              />
+              <div class="invalid-feedback">
+                {{ passwordError || 'Current password is required.' }}
+              </div>
+            </div>
+
+            <!-- New Password Field -->
+            <div class="mb-3">
+              <input
+                type="password"
+                name="newPassword"
+                [(ngModel)]="newPassword"
+                required minlength="6"
+                #newPwd="ngModel"
+                class="form-control form-control-lg"
+                [ngClass]="{
+                  'is-invalid': newPwd.invalid && (newPwd.dirty || newPwd.touched || pwdForm.submitted),
+                  'is-valid': newPwd.valid && (newPwd.dirty || newPwd.touched || pwdForm.submitted)
+                }"
+                placeholder="New Password"
+              />
+              <div class="invalid-feedback">Must be at least 6 characters.</div>
+            </div>
+
+            <!-- Confirm Password Field -->
+            <div class="mb-3">
+              <input
+                type="password"
+                name="confirmPassword"
+                [(ngModel)]="confirmPassword"
+                required
+                #conf="ngModel"
+                class="form-control form-control-lg"
+                [ngClass]="{
+                  'is-invalid': (conf.dirty || conf.touched || pwdForm.submitted) &&
+                                confirmPassword !== newPassword,
+                  'is-valid': confirmPassword === newPassword &&
+                              conf.valid &&
+                              (conf.dirty || conf.touched || pwdForm.submitted)
+                }"
+                placeholder="Confirm New Password"
+              />
+              <div class="invalid-feedback">Passwords must match.</div>
+            </div>
+
+            <!-- Submit Password Change -->
+            <button
+              class="btn btn-primary btn-lg w-100"
+              [disabled]="
+                !isPasswordDirty ||
+                pwdForm.invalid ||
+                confirmPassword !== newPassword
+              ">
+              Update Password
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+}

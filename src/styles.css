@@ -1,1 +1,23 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global body background with a subtle dotted pattern */
+body {
+  background-color: #f8f9fa;
+  background-image: radial-gradient(#d3d3d3 1px, transparent 1px);
+  background-size: 20px 20px; /* spacing between dots */
+}
+
+/* Navbar with a smooth blue gradient */
+.site-navbar {
+  background: linear-gradient(
+    90deg,
+    rgb(0,40,99) 0%,
+    rgb(0,80,180) 50%,
+    rgb(0,120,255) 100%
+  );
+}
+
+/* Footer with dark theme and a light dotted overlay */
+.site-footer {
+  background-color: #212529;
+  background-image: radial-gradient(rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+}

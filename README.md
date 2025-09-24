@@ -1,59 +1,82 @@
-# GermanWordQuiz
+# 🌐 German Word Quiz
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.2.
+A fun, interactive English ↔ German vocabulary quiz built with Angular 20+, Bootstrap 5+, and modern Angular features like standalone components, signals, and lazy-loaded routes.
+Players can register, log in, and test their vocabulary knowledge in either direction, tracking their progress as they go.
 
-## Development server
+## ✨ Features
 
-To start a local development server, run:
+- ⚡ Modern Angular 20+ with Standalone Components – no NgModule required.
+- 🔑 Authentication (login & register) with protected routes.
+- 🖼️ Profile Photos – stored per user using localStorage.
+- 🧩 Two Quiz Modes:
+  - German → English
+  - English → German
+- 🎯 Progress Tracking – see your score and review results after each quiz.
+- 💡 Responsive UI – powered by Bootstrap 5+ for seamless desktop & mobile experience.
+- 🎨 Smooth animations for a playful learning vibe.
+- 🛡️ Guards (AuthGuard & GuestGuard) to control access to protected pages.
 
+
+## 🚀 Getting Started
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v22+ recommended)
+- [Angular CLI](https://angular.io/cli) (v20+)
+
+### Installation
+```bash
+# Clone the repository
+git clone https://github.com/zelenbyte/german-word-quiz.git
+cd german-word-quiz
+
+# Install dependencies
+npm install
+```
+
+### Development Server
 ```bash
 ng serve
 ```
+Then open [http://localhost:4200](http://localhost:4200) in your browser.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
+### Build for Production
 ```bash
 ng build
 ```
+The production-ready files will be in the `dist/` folder.
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🛡️ Authentication & Guards
 
-## Running unit tests
+- **AuthGuard** – protects quiz & account settings pages; redirects unauthenticated users to login with a custom message.
+- **GuestGuard** – prevents logged-in users from accessing login/register pages.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## ⚙️ Tech Stack
 
+| 🛠️ Technology | 🌟 Purpose                                                      |
+|---------------|------------------------------------------------------------------|
+| **Angular 20.3.0**  | Frontend framework with **signals**, powerful routing, and standalone components |
+| **Bootstrap 5.3.8** | Modern, responsive UI styling for desktop & mobile layouts  |
+| **TypeScript 5.9.2**| Strongly-typed JavaScript for safer and more maintainable code |
+| **LocalStorage**    | Stores profile photos and user session data in the browser |
+
+## 🧪 Running Tests
+
+The project includes basic unit tests for components and services.
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+## 📜 License
 
-For end-to-end (e2e) testing, run:
+MIT License © 2025 Zelenbaba Damjan
 
-```bash
-ng e2e
-```
+## 💡 Future Improvements
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- ✅ Add multiplayer mode or leaderboards.
+- ✅ Integrate real APIs for more diverse word sets.
+- ✅ Dark mode support.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🌟 Support
+
+If you like this project, **star this repository** ⭐ and share it with friends learning German!

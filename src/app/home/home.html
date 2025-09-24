@@ -1,0 +1,118 @@
+<!-- ============================= -->
+<!-- 🌐 Hero / Intro Section       -->
+<!-- ============================= -->
+<section class="page-section bg-primary py-5">
+  <div class="container text-center text-white">
+    <h1 class="display-3 fw-bold mb-3">🌐 Language Quiz</h1>
+    <p class="lead mb-4">
+      Sharpen your English ↔ German vocabulary with fun, interactive quizzes!
+    </p>
+
+    <!-- Show Start or Sign-in button depending on login status -->
+    @if (auth.isLoggedIn()) {
+      <button class="btn btn-outline-light btn-lg px-4" (click)="startQuiz()">
+        Start Quiz
+      </button>
+    } @else {
+      <button class="btn btn-outline-light btn-lg px-4" (click)="login()">
+        Sign in to Begin
+      </button>
+    }
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- ⭐ Key Features Section       -->
+<!-- ============================= -->
+<section class="page-section container py-5">
+  <div class="row g-4 feature-row" [class.animate]="animate">
+
+    <!-- Feature: Learn -->
+    <div class="col-md-4">
+      <div class="card feature-card delay-1 shadow-sm h-100 text-center">
+        <img src="/images/learn.png" class="img-fluid object-fit-cover rounded-top" alt="Learn">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Learn</h5>
+          <p class="card-text text-muted">
+            Expand your vocabulary with carefully curated word sets.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature: Compete -->
+    <div class="col-md-4">
+      <div class="card feature-card delay-1 shadow-sm h-100 text-center">
+        <img src="/images/compete.png" class="img-fluid object-fit-cover rounded-top" alt="Compete">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Compete</h5>
+          <p class="card-text text-muted">
+            Track your score and challenge yourself to beat your best record.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Feature: Progress -->
+    <div class="col-md-4">
+      <div class="card feature-card delay-1 shadow-sm h-100 text-center">
+        <img src="/images/progress.png" class="img-fluid object-fit-cover rounded-top" alt="Progress">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Progress</h5>
+          <p class="card-text text-muted">
+            Your progress is saved so you can continue where you left off.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- ⚡ Call to Action Section     -->
+<!-- ============================= -->
+<section class="page-section bg-warning text-white py-5">
+  <div class="container text-center">
+    <h2 class="mb-3">Ready to test your skills?</h2>
+
+    <!-- Show appropriate action based on login status -->
+    @if (auth.isLoggedIn()) {
+      <button class="btn btn-light btn-lg px-4" (click)="startQuiz()">
+        Start Now
+      </button>
+    } @else {
+      <button class="btn btn-light btn-lg px-4" (click)="register()">
+        Sign Up Free
+      </button>
+    }
+  </div>
+</section>
+
+<!-- ============================= -->
+<!-- 🎯 Quiz Selection Modal      -->
+<!-- ============================= -->
+@if (showQuizModal) {
+  <div class="modal fade show d-block"
+       tabindex="-1"
+       style="background: rgba(0,0,0,.5);"
+       (click)="showQuizModal = false">
+    <div class="modal-dialog mt-5" (click)="$event.stopPropagation()">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Choose a Quiz</h5>
+          <button type="button" class="btn-close" (click)="showQuizModal = false"></button>
+        </div>
+
+        <div class="modal-body text-center">
+          <p>Select which quiz you want to play:</p>
+          <button class="btn btn-primary w-100 mb-2" (click)="startQuizType('de-en')">
+            German → English
+          </button>
+          <button class="btn btn-warning w-100 mb-2" (click)="startQuizType('en-de')">
+            English → German
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}
